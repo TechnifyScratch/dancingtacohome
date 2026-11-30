@@ -2,6 +2,7 @@ const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
 if (/\bFirefox\//i.test(navigator.userAgent)) {
+  document.documentElement.dataset.browser = "firefox";
   const installLabels = document.querySelectorAll("[data-install-label]");
   const alternateInstall = document.querySelector("[data-alternate-install]");
   const chromeInstall = installLabels[0]?.closest("a");

@@ -8,6 +8,10 @@
   --blue: #164bd8;
   --blue-hover: #103bb1;
   --tint: #edf3ff;
+  --accent: var(--blue);
+  --accent-hover: var(--blue-hover);
+  --accent-tint: var(--tint);
+  --focus-ring: #537fff;
   --navy: #101d36;
   --yellow: #ffcb48;
   --mono: ui-monospace, monospace;
@@ -25,7 +29,13 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; }
-:focus-visible { outline: 3px solid #537fff; outline-offset: 4px; }
+:root[data-browser="firefox"] {
+  --accent: #6334c4;
+  --accent-hover: #4d249f;
+  --accent-tint: #f1eaff;
+  --focus-ring: #8b58e3;
+}
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
 .container { width: min(100%, 1240px); margin-inline: auto; padding-inline: var(--gutter); }
 .muted { color: var(--muted); }
 .skip-link { position: absolute; top: 8px; left: 8px; z-index: 3; background: white; padding: 10px; }
@@ -98,7 +108,7 @@ button { font: inherit; }
   white-space: nowrap;
 }
 .nav a:hover { background: #f4f6fa; color: var(--ink); }
-.nav [aria-current] { background: var(--tint); color: var(--blue); }
+.nav [aria-current] { background: var(--accent-tint); color: var(--accent); }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -111,10 +121,10 @@ button { font: inherit; }
   text-decoration: none;
   text-align: center;
 }
-.btn-primary { background: var(--blue); color: white; }
-.btn-primary:hover { background: var(--blue-hover); }
-.header-install { background: var(--blue); color: white; white-space: nowrap; }
-.header-install:hover { background: var(--blue-hover); }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent-hover); }
+.header-install { background: var(--accent); color: white; white-space: nowrap; }
+.header-install:hover { background: var(--accent-hover); }
 .btn-ghost { border-color: var(--line); }
 .btn-ghost:hover { background: var(--tint); border-color: #a4b8eb; }
 .chrome-icon, .firefox-icon {
