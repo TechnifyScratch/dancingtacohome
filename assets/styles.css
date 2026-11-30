@@ -117,9 +117,11 @@ button { font: inherit; }
 .header-install:hover { background: var(--blue-hover); }
 .btn-ghost { border-color: var(--line); }
 .btn-ghost:hover { background: var(--tint); border-color: #a4b8eb; }
-.chrome-icon {
+.chrome-icon, .firefox-icon {
   flex: none;
   margin-inline-end: 7px;
+}
+.chrome-icon {
   border-radius: 50%;
   background: white;
   box-shadow: 0 0 0 1px #ffffffb3;

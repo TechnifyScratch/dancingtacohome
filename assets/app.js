@@ -15,7 +15,11 @@ if (/\bFirefox\//i.test(navigator.userAgent)) {
   for (const label of installLabels) {
     const link = label.closest("a");
     link.href = firefoxUrl;
-    link.querySelector(".chrome-icon")?.remove();
+    const icon = link.querySelector(".chrome-icon");
+    if (icon) {
+      icon.src = "/assets/firefox-icon.png";
+      icon.classList.replace("chrome-icon", "firefox-icon");
+    }
     label.textContent = "Add to Firefox";
   }
 }
