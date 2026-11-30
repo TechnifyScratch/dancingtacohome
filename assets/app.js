@@ -1,6 +1,25 @@
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+if (/\bFirefox\//i.test(navigator.userAgent)) {
+  const installLabels = document.querySelectorAll("[data-install-label]");
+  const alternateInstall = document.querySelector("[data-alternate-install]");
+  const chromeInstall = installLabels[0]?.closest("a");
+  const firefoxUrl = "https://addons.mozilla.org/en-US/firefox/addon/dancing-taco/";
+
+  if (alternateInstall && chromeInstall) {
+    alternateInstall.href = chromeInstall.href;
+    alternateInstall.textContent = "Also available for Chrome";
+  }
+
+  for (const label of installLabels) {
+    const link = label.closest("a");
+    link.href = firefoxUrl;
+    link.querySelector(".chrome-icon")?.remove();
+    label.textContent = "Add to Firefox";
+  }
+}
+
 const announcement = document.querySelector(".site-announcement");
 const firstSection = document.querySelector("main > section, main .section-head");
 if (announcement && firstSection) {

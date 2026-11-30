@@ -136,6 +136,7 @@ h2 { font-size: clamp(2rem, 4.3vw, 3.5rem); }
 .hero-actions, .settings-actions, .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 25px; }
 .hero-store-info { display: grid; gap: 10px; margin-top: 18px; }
 .hero-users { color: var(--muted); font-size: .9rem; }
+.hero-browser-option { margin-top: 12px; }
 .hero-users strong { color: var(--ink); }
 .hero-store-badges { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .store-badge {
